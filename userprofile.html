@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Netflix Profiles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #141414;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+  .profiles {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .profile {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+  }
+  .profile:hover {
+    transform: scale(1.1);
+  }
+  .profile img {
+    width: 120px;
+    height: 120px;
+    border-radius: 8px;
+    border: 3px solid transparent;
+  }
+  .profile:hover img {
+    border-color: #e50914; /* Netflix red */
+  }
+  .profile span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+  <h1>Who's Watching?</h1>
+
+  <div class="profiles">
+    <div class="profile" onclick="openHome('Rani')">
+      <img src="https://wallpapers.com/images/featured/netflix-profile-pictures-w3lqr61qe57e9yt8.jpg" alt="Rani">
+      <span>Rani</span>
+    </div>
+    <div class="profile" onclick="openHome('Bali')">
+      <img src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-dyrp6bw6adbulg5b.jpg" alt="Bali">
+      <span>Manav</span>
+    </div>
+    <div class="profile" onclick="openHome('Guest')">
+      <img src="https://wallpapers.com/images/hd/netflix-profile-pictures-1000-x-1000-62wgyitks6f4l79m.jpg" alt="Guest">
+      <span>Guest</span>
+    </div>
+    <div class="profile" onclick="openHome('Kids')">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPQeTvOXh-a1w7h_gDcvhojqtBxTeUnlGZ0Q&s" alt="Kids">
+      <span>Children</span>
+    </div>
+  </div>
+
+<script>
+  function openHome(profileName) {
+    // You can store profile in session/local storage if needed
+    localStorage.setItem("activeProfile", profileName);
+
+    // Redirect to your home page
+    window.location.href = "home.html";
+  }
+</script>
+</body>
+</html>
